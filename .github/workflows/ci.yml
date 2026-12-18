@@ -1,0 +1,36 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  worker-typecheck:
+    name: Cloudflare Worker Typecheck
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: cloudflare-worker
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm install --no-audit --no-fund
+      - run: npm run typecheck
+
+  local-agent-tests:
+    name: Local Agent Syntax & Security Tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Compile Python sources
+        run: python -m py_compile local-agent/*.py tests/*.py
+      - name: Run security unit tests
+        run: PYTHONPATH=local-agent python -m unittest -v tests/test_security.py
+      - name: Check shell scripts
+        run: bash -n deploy-worker.sh start-local.sh

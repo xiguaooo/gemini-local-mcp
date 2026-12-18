@@ -1,0 +1,25 @@
+# Secrets & local environment
+.deploy-secrets.env
+local-agent/.env
+local-agent/.env.bak.*
+.env
+.env.*
+!.env.example
+
+# Node / Cloudflare Workers
+cloudflare-worker/node_modules/
+cloudflare-worker/.wrangler/
+cloudflare-worker/dist/
+
+# Python
+local-agent/.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log

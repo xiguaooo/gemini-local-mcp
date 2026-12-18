@@ -1,0 +1,22 @@
+name = "gemini-local-mcp"
+main = "src/index.ts"
+compatibility_date = "2025-03-01"
+
+# SQLite-backed Durable Objects are supported on the Cloudflare Workers Free Tier.
+[[durable_objects.bindings]]
+name = "LOCAL_BRIDGE"
+class_name = "LocalBridgeDO"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["LocalBridgeDO"]
+
+# Optional R2 bucket for temporary screenshot storage.
+# Works out-of-the-box on Workers Free Tier without R2 (uses Durable Object SQLite storage with 30-min TTL).
+# [[r2_buckets]]
+# binding = "SCREENSHOTS_BUCKET"
+# bucket_name = "gemini-local-mcp-screenshots"
+
+# Configure secrets in production with:
+#   npx wrangler secret put MCP_AUTH_TOKEN
+#   npx wrangler secret put AGENT_SECRET
